@@ -82,6 +82,10 @@ h1 { font-size: clamp(100px, 14vw, 220px); line-height: 0.8; }
 /* Слайд во всю ширину, чтобы «Дальше» стояло ровно там же, где «Что внутри»; подпись занимает место слева от окна */
 .steps { grid-area: 1 / 1 / 2 / 3; }
 .steps .next { left: 50%; translate: -50% 0; }
+/* Слайд на месте или уже выше: кнопка держится за экран, а не за слайд, см. settle() */
+.onward { transition: opacity 0.35s, visibility 0.35s; }
+.onward.gone { opacity: 0; visibility: hidden; transition-duration: 0.14s; }
+@media (min-width: 900px) { .onward.here { position: fixed; } }
 article > div { width: calc(100% - var(--view) - clamp(28px, 3vw, 56px)); }
 article { position: relative; display: grid; align-items: center; min-height: 100svh; }
 article p { margin-top: 20px; max-width: 21em; text-wrap: pretty; }

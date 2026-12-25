@@ -197,9 +197,27 @@ const go = glide(places);
 const buttons = [...document.querySelectorAll<HTMLElement>("a.next, a.back")];
 buttons.slice(0, -1).forEach((button, i) => button.addEventListener("click", (e) => {
   e.preventDefault();
+  pressed = true;
   go(places()[i + 1]);
   buttons[i + 1].focus({ preventScroll: true }); // с клавиатуры можно идти дальше тем же Enter
 }));
+/** «Дальше» приезжает снизу со своим слайдом, а когда слайд уходит вверх, тает на месте, не заезжая под окно лаунчера. */
+let pressed = false;
+function settle() {
+  // Пальцем листают без остановок, поэтому там кнопка держится чуть дольше.
+  const slack = innerWidth < 900 && !pressed ? innerHeight * 0.12 : 12;
+  for (const step of steps) {
+    const y = step.getBoundingClientRect().top;
+    const { classList } = step.querySelector(".onward")!;
+    classList.toggle("here", y < 1);
+    classList.toggle("gone", y < -slack);
+  }
+}
+addEventListener("scroll", settle, { passive: true });
+addEventListener("resize", settle);
+addEventListener("touchstart", () => (pressed = false), { passive: true });
+settle();
+
 find("a.back").addEventListener("click", async (e) => {
   e.preventDefault();
   show("play");
