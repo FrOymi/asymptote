@@ -107,7 +107,7 @@ function random(seed: number) {
 let spread = (_y: number) => 0;
 function drawLines() {
   const w = document.documentElement.clientWidth;
-  const h = document.body.scrollHeight;
+  const h = document.body.offsetHeight;
   const last = w < 900 ? 150 : 190;           // половина расстояния в конце: чуть шире кнопки
   const first = w / 2 + 30 - last;            // насколько шире в начале
   const soon = w < 900 ? 25 : 90;             // сколько остаётся через один экран
@@ -177,7 +177,7 @@ let width = 0;
 let height = 0;
 function draw() {
   aim();
-  const [w, h] = [document.documentElement.clientWidth, document.body.scrollHeight];
+  const [w, h] = [document.documentElement.clientWidth, document.body.offsetHeight];
   if (w === width && h === height) return;
   [width, height] = [w, h];
   drawLines();
@@ -191,11 +191,15 @@ draw();
 
 const top = (element: Element) => Math.round(element.getBoundingClientRect().top + scrollY);
 /** Начало, каждая остановка и самый низ. */
-const go = glide(() => [0, ...steps.map(top), document.documentElement.scrollHeight - innerHeight]);
-find("a.next").addEventListener("click", (e) => {
+const places = () => [0, ...steps.map(top), document.documentElement.scrollHeight - innerHeight];
+const go = glide(places);
+/** «Что внутри», по «Дальше» на каждом слайде и «Наверх»: все в одной точке экрана, у каждого слайда своя. */
+const buttons = [...document.querySelectorAll<HTMLElement>("a.next, a.back")];
+buttons.slice(0, -1).forEach((button, i) => button.addEventListener("click", (e) => {
   e.preventDefault();
-  go(top(steps[0]));
-});
+  go(places()[i + 1]);
+  buttons[i + 1].focus({ preventScroll: true }); // с клавиатуры можно идти дальше тем же Enter
+}));
 find("a.back").addEventListener("click", async (e) => {
   e.preventDefault();
   show("play");
@@ -205,7 +209,7 @@ find("a.back").addEventListener("click", async (e) => {
     shine();
   }, 400);
   await ride(spread);
-  find<HTMLElement>("a.next").focus({ preventScroll: true });
+  buttons[0].focus({ preventScroll: true });
 });
 
 // ---- выбор языка ----
