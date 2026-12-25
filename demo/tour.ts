@@ -8,6 +8,8 @@ import type { Library, PackVersion } from "@launcher/lib/types";
 import found from "./found.json";
 
 const tell = (message: object) => parent.postMessage({ from: "asymptote", ...message }, "*");
+/** Язык страницы: launcher.html#en */
+const language = location.hash === "#en" ? "en" : "ru";
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 // Страницу листает человек, поэтому лаунчер внутри неё не берёт фокус.
@@ -21,22 +23,28 @@ api.installedProjects = async () => [];
 
 // Моды бывают только у сборки с загрузчиком.
 const FRIENDS = "b:s-druzyami";
-const withFabric = (library: Library): Library => ({
-  ...library, builds: library.builds.map((b) => (`b:${b.id}` === FRIENDS ? { ...b, loader: { kind: "fabric", version: "0.19.2" } } : b)),
+const BUILDS: Record<string, string> = { "s-druzyami": "With friends", tehno: "Tech and trains" };
+const forShow = (library: Library): Library => ({
+  ...library,
+  builds: library.builds.map((b) => ({
+    ...b,
+    name: language === "en" ? (BUILDS[b.id] ?? b.name) : b.name,
+    loader: `b:${b.id}` === FRIENDS ? { kind: "fabric", version: "0.19.2" } : b.loader,
+  })),
 });
 const { bootstrap, library } = api;
 api.bootstrap = async () => {
   const data = await bootstrap();
-  return { ...data, library: withFabric(data.library) };
+  return { ...data, library: forShow(data.library) };
 };
-api.library = async () => withFabric(await library());
+api.library = async () => forShow(await library());
 
 const start = app.start.bind(app);
 app.start = async () => {
   await start();
   app.settings.introAnimation = false;
   app.settings.nick = "Player";
-  app.setLanguage("ru");
+  app.setLanguage(language);
   tell({ ready: true });
 };
 

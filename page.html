@@ -1,0 +1,81 @@
+<!doctype html>
+<!-- Собирается из page.html и texts.mjs: node build.mjs -->
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="robots" content="noindex"> <!-- черновик -->
+  <link rel="icon" href="{{root}}icon.svg">
+  {{redirect}}
+  <link rel="stylesheet" href="{{root}}style.css">
+  <script src="{{root}}main.js" defer></script>
+</head>
+<body>
+  <canvas class="stars" aria-hidden="true"></canvas>
+  <svg class="lines" aria-hidden="true">
+    <path class="left glow" /><path class="right glow" />
+    <path class="left" /><path class="right" />
+  </svg>
+
+  <header class="hero">
+    <svg class="flow" aria-hidden="true"><path class="left" /><path class="right" /></svg>
+    <a class="language" href="{{otherHref}}" lang="{{other}}" hreflang="{{other}}">{{otherName}}</a>
+    <h1>Asymptote</h1>
+    <p class="what">{{what}}</p>
+    <p class="more">{{more}}</p>
+    <button class="download" type="button">{{download}}</button>
+    <a class="next" href="#tour">{{inside}}
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3.5 8.5L8 13l4.5-4.5" /></svg>
+    </a>
+  </header>
+
+  <main>
+    <section class="tour" id="tour">
+      <div class="view"><iframe src="{{root}}launcher.html#{{lang}}" title="{{frame}}" tabindex="-1" aria-hidden="true"></iframe></div>
+
+      <div class="steps">
+        <article data-stop="play">
+          <div>
+            <h2>{{play}}</h2>
+            <p>{{playText}}</p>
+          </div>
+        </article>
+        <article data-stop="packs">
+          <div>
+            <h2>{{packs}}</h2>
+            <p>{{packsText}}</p>
+          </div>
+        </article>
+        <article data-stop="mods">
+          <div>
+            <h2>{{mods}}</h2>
+            <p>{{modsText}}</p>
+          </div>
+        </article>
+        <article data-stop="colors">
+          <div>
+            <h2>{{colors}}</h2>
+            <p>{{colorsText}}</p>
+            <div class="swatches" role="group" aria-label="{{palette}}" data-names="{{themes}}"></div>
+            <label class="light">
+              <span>{{night}}</span>
+              <input id="dawn" type="checkbox" role="switch" aria-label="{{dawn}}" autocomplete="off">
+              <span>{{dawn}}</span>
+            </label>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="finale">
+      <div class="sun" aria-hidden="true"></div>
+      <svg class="hills" aria-hidden="true"><path /><path /><path /></svg>
+      <h2>{{finale}}</h2>
+      <button class="download" type="button">{{download}}</button>
+      <p class="system">{{system}}</p>
+      <p class="legal">{{legal}}</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -34,11 +34,12 @@ function choose(id: string) {
   say({ preset: id });
   for (const button of swatches.children) button.setAttribute("aria-pressed", String((button as HTMLElement).dataset.preset === id));
 }
-for (const { id, offline, online } of PRESETS) {
+const names = swatches.dataset.names!.split("|");
+for (const [i, { id, offline, online }] of PRESETS.entries()) {
   const button = document.createElement("button");
   button.type = "button";
   button.dataset.preset = id;
-  button.textContent = { star: "Звезда", aurora: "Аврора", comet: "Комета", eclipse: "Затмение" }[id] ?? id;
+  button.textContent = names[i];
   button.style.setProperty("--night", offline.accent);
   button.style.setProperty("--dawn", online.accent);
   button.onclick = () => choose(id);

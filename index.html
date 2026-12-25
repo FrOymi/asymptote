@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Собирается из page.html и texts.mjs: node build.mjs -->
 <html lang="ru">
 <head>
   <meta charset="utf-8">
@@ -6,6 +7,7 @@
   <title>Asymptote — лаунчер Minecraft: Java Edition</title>
   <meta name="robots" content="noindex"> <!-- черновик -->
   <link rel="icon" href="icon.svg">
+  <script>if (!/^ru/.test(navigator.language) && location.search !== "?ru") location.replace("en/index.html" + location.hash);</script>
   <link rel="stylesheet" href="style.css">
   <script src="main.js" defer></script>
 </head>
@@ -18,6 +20,7 @@
 
   <header class="hero">
     <svg class="flow" aria-hidden="true"><path class="left" /><path class="right" /></svg>
+    <a class="language" href="en/index.html" lang="en" hreflang="en">English</a>
     <h1>Asymptote</h1>
     <p class="what">Лаунчер Minecraft: Java Edition</p>
     <p class="more">Всё под рукой и ничего лишнего</p>
@@ -29,7 +32,7 @@
 
   <main>
     <section class="tour" id="tour">
-      <div class="view"><iframe src="launcher.html" title="Лаунчер Asymptote" tabindex="-1" aria-hidden="true"></iframe></div>
+      <div class="view"><iframe src="launcher.html#ru" title="Лаунчер Asymptote" tabindex="-1" aria-hidden="true"></iframe></div>
 
       <div class="steps">
         <article data-stop="play">
@@ -54,7 +57,7 @@
           <div>
             <h2>Твои цвета</h2>
             <p>Попробуй прямо здесь.</p>
-            <div class="swatches" role="group" aria-label="Цвета"></div>
+            <div class="swatches" role="group" aria-label="Цвета" data-names="Звезда|Аврора|Комета|Затмение"></div>
             <label class="light">
               <span>Ночь</span>
               <input id="dawn" type="checkbox" role="switch" aria-label="Рассвет" autocomplete="off">
