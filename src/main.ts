@@ -2,7 +2,7 @@
 
 import { glide } from "./glide";
 import { setLight, setTheme } from "./light";
-import { isStill } from "./motion";
+import { ride } from "./ride";
 import { DEFAULT_THEME, PRESETS } from "./themes";
 
 const find = <T extends Element>(selector: string) => document.querySelector<T>(selector)!;
@@ -104,6 +104,7 @@ function random(seed: number) {
 }
 
 /** Две ветви гиперболы во всю страницу: от краёв экрана к кнопке в самом конце. */
+let spread = (_y: number) => 0;
 function drawLines() {
   const w = document.documentElement.clientWidth;
   const h = document.body.scrollHeight;
@@ -111,9 +112,10 @@ function drawLines() {
   const first = w / 2 + 30 - last;            // насколько шире в начале
   const soon = w < 900 ? 25 : 90;             // сколько остаётся через один экран
   const shift = (soon * innerHeight) / (first - soon);
+  spread = (y) => last + (first * shift) / (y + shift);
   for (const side of [-1, 1]) {
     let d = "";
-    for (let y = 0; y <= h; y += y < innerHeight * 2 ? 8 : 80) d += `${d ? "L" : "M"}${(w / 2 + side * (last + (first * shift) / (y + shift))).toFixed(1)} ${y}`;
+    for (let y = 0; y <= h; y += y < innerHeight * 2 ? 8 : 80) d += `${d ? "L" : "M"}${(w / 2 + side * spread(y)).toFixed(1)} ${y}`;
     for (const path of document.querySelectorAll(side < 0 ? ".left" : ".right")) path.setAttribute("d", d);
   }
   find<SVGElement>(".lines").style.height = `${h}px`;
@@ -194,22 +196,16 @@ find("a.next").addEventListener("click", (e) => {
   e.preventDefault();
   go(top(steps[0]));
 });
-/** Наверх без дороги через всю страницу: последний экран гаснет вместе с рассветом, и из ночи проступает первый. */
-const FADE = 500;
 find("a.back").addEventListener("click", async (e) => {
   e.preventDefault();
-  const { classList } = document.documentElement;
-  if (classList.contains("away")) return;
-  if (!isStill()) {
-    classList.add("away");
+  show("play");
+  // Солнце уходит вниз — темнеет; первый экран должен приехать уже ночным.
+  setTimeout(() => {
     arrived = false;
     shine();
-    await new Promise((r) => setTimeout(r, FADE));
-  }
-  scrollTo(0, 0);
-  show("play");
+  }, 400);
+  await ride(spread);
   find<HTMLElement>("a.next").focus({ preventScroll: true });
-  classList.remove("away");
 });
 
 // ---- выбор языка ----

@@ -144,8 +144,16 @@ article p { margin-top: 20px; max-width: 24em; text-wrap: pretty; }
   article > div { min-height: 40svh; }
 }
 
-/* Возврат наверх: всё, кроме звёзд, гаснет и проступает уже на первом экране */
-.hero, .tour, .finale, .lines { transition: opacity 0.8s ease-out; }
-.away :is(.hero, .tour, .finale, .lines) { opacity: 0; transition: opacity 0.45s ease-in; }
+/* Подъём наверх вдоль линий, см. src/ride.ts */
+.ride { position: fixed; height: 100%; }
+.ride .light { stroke-width: 5; }
+.ride .halo { stroke-width: 16; opacity: 0.2; }
+.ride .left.light { stroke: url(#ride-left); }
+.ride .right.light { stroke: url(#ride-right); }
+#ride-left { stop-color: var(--accent); }
+#ride-right { stop-color: var(--ink); }
+.ride stop { stop-color: inherit; }
+.riding :is(.tour, .lines:not(.ride)) { visibility: hidden; }
+.riding :is(.hero, .finale) { pointer-events: none; will-change: transform; }
 
 :root.still :is(*, *::before, *::after) { transition: none !important; }
