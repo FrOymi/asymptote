@@ -1,0 +1,186 @@
+// Прогулка по лаунчеру: прокрутка водит по его экранам, а в конце пути светает.
+
+import { glide } from "./glide";
+import { setLight, setTheme } from "./light";
+import { DEFAULT_THEME, PRESETS } from "./themes";
+
+const find = <T extends Element>(selector: string) => document.querySelector<T>(selector)!;
+const frame = find<HTMLIFrameElement>("iframe");
+const finale = find<HTMLElement>(".finale");
+const steps = [...document.querySelectorAll<HTMLElement>("[data-stop]")];
+const dawn = find<HTMLInputElement>("#dawn");
+const swatches = find<HTMLElement>(".swatches");
+
+setTheme(DEFAULT_THEME);
+
+// ---- лаунчер: живой, но управляет им страница ----
+
+let stop = "";
+let ready = false;
+const say = (message: object) => frame.contentWindow?.postMessage(message, "*");
+
+addEventListener("message", ({ source, data }) => {
+  if (source !== frame.contentWindow || !data?.ready) return;
+  ready = true;
+  if (stop) say({ stop });
+  say({ preset: chosen, dawn: dawn.checked });
+});
+
+let chosen = "star";
+function choose(id: string) {
+  chosen = id;
+  const { offline, online } = PRESETS.find((p) => p.id === id)!;
+  setTheme({ preset: id, offline, online });
+  say({ preset: id });
+  for (const button of swatches.children) button.setAttribute("aria-pressed", String((button as HTMLElement).dataset.preset === id));
+}
+for (const { id, offline, online } of PRESETS) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.dataset.preset = id;
+  button.textContent = { star: "Звезда", aurora: "Аврора", comet: "Комета", eclipse: "Затмение" }[id] ?? id;
+  button.style.setProperty("--night", offline.accent);
+  button.style.setProperty("--dawn", online.accent);
+  button.onclick = () => choose(id);
+  swatches.append(button);
+}
+choose(chosen);
+
+// Свет меняет переключатель у цветов, а в конце пути рассвет наступает сам.
+let arrived = false;
+const shine = () => setLight(dawn.checked || arrived ? 1 : 0);
+dawn.addEventListener("change", () => {
+  shine();
+  say({ dawn: dawn.checked });
+});
+
+/** Какую часть лаунчера показать: левый верхний угол и ширина в его точках. На телефоне — крупнее. */
+const CLOSE: Record<string, { wide: number[]; narrow: number[] }> = {
+  play: { wide: [0, 0, 1120], narrow: [276, 90, 640] },
+  mods: { wide: [280, 36, 840], narrow: [290, 40, 600] },
+  packs: { wide: [280, 36, 840], narrow: [290, 40, 545] },
+  colors: { wide: [0, 0, 1120], narrow: [276, 90, 640] },
+};
+function aim() {
+  const view = find<HTMLElement>(".view");
+  // Строки модов тянутся до края окна: на телефоне само окно уже, иначе они обрезались бы.
+  frame.style.width = stop === "mods" && innerWidth < 900 ? "890px" : "";
+  const [x, y, w] = CLOSE[stop || "play"][innerWidth < 900 ? "narrow" : "wide"];
+  frame.style.transform = `scale(${view.clientWidth / w}) translate(${-x}px, ${-y}px)`;
+}
+
+// ---- остановки ----
+
+const watch = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) {
+    if (!isIntersecting) continue;
+    stop = (target as HTMLElement).dataset.stop!;
+    aim();
+    if (ready) say({ stop });
+  }
+}, { rootMargin: "-55% 0px -45%" });
+steps.forEach((step) => watch.observe(step));
+
+new IntersectionObserver(([{ isIntersecting }]) => {
+  arrived = isIntersecting;
+  shine();
+}, { rootMargin: "0px 0px -50%" }).observe(finale);
+
+// ---- рисунок пути ----
+
+/** Повторяемая «случайность»: небо у всех одинаковое. */
+function random(seed: number) {
+  return () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32;
+}
+
+/** Две ветви гиперболы во всю страницу: от краёв экрана к кнопке в самом конце. */
+function drawLines() {
+  const w = document.documentElement.clientWidth;
+  const h = document.body.scrollHeight;
+  const last = w < 900 ? 150 : 190;           // половина расстояния в конце: чуть шире кнопки
+  const first = w / 2 + 30 - last;            // насколько шире в начале
+  const soon = w < 900 ? 25 : 90;             // сколько остаётся через один экран
+  const shift = (soon * innerHeight) / (first - soon);
+  for (const side of [-1, 1]) {
+    let d = "";
+    for (let y = 0; y <= h; y += y < innerHeight * 2 ? 8 : 80) d += `${d ? "L" : "M"}${(w / 2 + side * (last + (first * shift) / (y + shift))).toFixed(1)} ${y}`;
+    for (const path of document.querySelectorAll(side < 0 ? ".left" : ".right")) path.setAttribute("d", d);
+  }
+  find<SVGElement>(".lines").style.height = `${h}px`;
+}
+
+function drawStars() {
+  const canvas = find<HTMLCanvasElement>(".stars");
+  const ratio = Math.min(2, devicePixelRatio);
+  const [w, h] = [canvas.clientWidth, canvas.clientHeight];
+  [canvas.width, canvas.height] = [w * ratio, h * ratio];
+  const ctx = canvas.getContext("2d")!;
+  ctx.scale(ratio, ratio);
+  ctx.fillStyle = "#fff";
+  const next = random(26);
+  for (let i = 0; i < (w * h) / 9000; i++) {
+    const near = next() ** 3;
+    ctx.globalAlpha = 0.2 + 0.6 * near;
+    ctx.beginPath();
+    ctx.arc(next() * w, next() * h, 0.5 + 0.9 * near, 0, 7);
+    ctx.fill();
+  }
+}
+
+/** Холмы и лес: те же, что в лаунчере. */
+function drawHills() {
+  const svg = find<SVGElement>(".hills");
+  const w = svg.clientWidth;
+  const h = svg.clientHeight;
+  const scale = Math.max(w, 900);
+  const next = random(5);
+  svg.querySelectorAll("path").forEach((path, i) => {
+    const { base, swing, waves, seed } = [
+      { base: 0.68, swing: 0.2, waves: 2.1, seed: 3 }, { base: 0.45, swing: 0.15, waves: 3.1, seed: 17 }, { base: 0.23, swing: 0.11, waves: 4.3, seed: 29 },
+    ][i];
+    const ridge = (x: number) => {
+      const t = (x / scale) * waves * Math.PI + seed;
+      return h * (1 - base - swing * (Math.sin(t) * 0.55 + Math.sin(t * 2.3 + seed) * 0.28 + Math.sin(t * 5.1 + seed * 2) * 0.1));
+    };
+    let d = `M0 ${h}`;
+    for (let x = 0; x <= w + 6; x += 6) d += `L${x} ${ridge(x).toFixed(1)}`;
+    d += `L${w} ${h}Z`;
+    const tall = h * [0, 0.09, 0.16][i];
+    for (let x = 0; tall && x < w; x += tall * 0.3) {
+      const size = tall * (0.55 + 0.6 * next());
+      if (Math.sin(x * 0.011 + i * 4) + Math.sin(x * 0.027 + i) + next() * 0.7 < 0.75) continue;
+      const y = ridge(x) + 3;
+      const half = size * 0.2;
+      const right = [[0.45, 0.4], [0.25, 0.4], [0.75, 0.7], [0.45, 0.7], [1, 1]];
+      d += `M${x.toFixed(1)} ${(y - size).toFixed(1)}`;
+      for (const [a, b] of right) d += `L${(x + half * a).toFixed(1)} ${(y - size * (1 - b)).toFixed(1)}`;
+      for (const [a, b] of right.reverse()) d += `L${(x - half * a).toFixed(1)} ${(y - size * (1 - b)).toFixed(1)}`;
+      d += "Z";
+    }
+    path.setAttribute("d", d);
+  });
+}
+
+let width = 0;
+let height = 0;
+function draw() {
+  aim();
+  const [w, h] = [document.documentElement.clientWidth, document.body.scrollHeight];
+  if (w === width && h === height) return;
+  [width, height] = [w, h];
+  drawLines();
+  drawStars();
+  drawHills();
+}
+new ResizeObserver(draw).observe(document.body);
+draw();
+
+// ---- прокрутка ----
+
+const top = (element: Element) => Math.round(element.getBoundingClientRect().top + scrollY);
+/** Начало, каждая остановка и самый низ. */
+const go = glide(() => [0, ...steps.map(top), document.documentElement.scrollHeight - innerHeight]);
+find("a.next").addEventListener("click", (e) => {
+  e.preventDefault();
+  go(top(steps[0]));
+});

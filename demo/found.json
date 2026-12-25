@@ -1,0 +1,161 @@
+{
+ "mods": [
+  {
+   "id": "P7dR8mSH",
+   "title": "Fabric API",
+   "author": "modmuss50",
+   "downloads": 307518343,
+   "description": "Lightweight and modular API providing common hooks and intercompatibility measures utilized by mods using the Fabric toolchain.",
+   "icon": null,
+   "elsewhere": null
+  },
+  {
+   "id": "AANobbMI",
+   "title": "Sodium",
+   "author": "jellysquid3",
+   "downloads": 269332536,
+   "description": "A high-performance rendering engine replacement for Minecraft, which greatly improves frame rates and reduces micro-stutter.",
+   "icon": null,
+   "elsewhere": null
+  },
+  {
+   "id": "YL57xq9U",
+   "title": "Iris Shaders",
+   "author": "coderbot",
+   "downloads": 205481616,
+   "description": "A modern shader pack loader for Minecraft intended to be compatible with existing OptiFine shader packs",
+   "icon": null,
+   "elsewhere": null
+  },
+  {
+   "id": "NNAgCjsB",
+   "title": "Entity Culling",
+   "author": "tr7zw",
+   "downloads": 203269461,
+   "description": "Using async path-tracing to hide Block-/Entities that are not visible",
+   "icon": null,
+   "elsewhere": null
+  },
+  {
+   "id": "9s6osm5g",
+   "title": "Cloth Config API",
+   "author": "shedaniel",
+   "downloads": 198028444,
+   "description": "Configuration Library for Minecraft Mods",
+   "icon": null,
+   "elsewhere": null
+  },
+  {
+   "id": "uXXizFIs",
+   "title": "FerriteCore",
+   "author": "malte0811",
+   "downloads": 178065194,
+   "description": "Memory usage optimizations",
+   "icon": null,
+   "elsewhere": null
+  },
+  {
+   "id": "mOgUt4GM",
+   "title": "Mod Menu",
+   "author": "Prospector",
+   "downloads": 172064873,
+   "description": "Adds a mod menu to view the list of mods you have installed.",
+   "icon": null,
+   "elsewhere": null
+  },
+  {
+   "id": "gvQqBUqZ",
+   "title": "Lithium",
+   "author": "jellysquid3",
+   "downloads": 154724778,
+   "description": "No-compromises game logic optimization mod, useful for both single-player games and multi-player servers.",
+   "icon": null,
+   "elsewhere": null
+  }
+ ],
+ "packs": [
+  {
+   "id": "1KVo5zza",
+   "title": "Fabulously Optimized",
+   "author": "robotkoer",
+   "downloads": 20449516,
+   "description": "Beautiful graphics, speedy performance and familiar features in a simple package. Deep Freeze alpha!",
+   "icon": null,
+   "elsewhere": null
+  },
+  {
+   "id": "ch7UHY2J",
+   "title": "Sodium Plus",
+   "author": "NoSadBeHappy",
+   "downloads": 3062342,
+   "description": "A client-side optimization modpack with a few extra tweaks.",
+   "icon": null,
+   "elsewhere": null
+  },
+  {
+   "id": "1ocGzRHv",
+   "title": "Vanilla Perfected",
+   "author": "demonjoeTV",
+   "downloads": 2779322,
+   "description": "A compilation of Vanilla Plus mods & packs to perfect the Minecraft experience without drifting too far from the feel of the base game!",
+   "icon": null,
+   "elsewhere": null
+  },
+  {
+   "id": "e0oMrxjp",
+   "title": "SkyBlock Enhanced (Hypixel)",
+   "author": "Kd_Gaming1",
+   "downloads": 2196152,
+   "description": "The only Hypixel SkyBlock modpack you need. Built for modern Minecraft — 60+ optimized mods, a guided setup wizard, and a config system no other pack comes close to match.",
+   "icon": null,
+   "elsewhere": null
+  },
+  {
+   "id": "bHUKuhiA",
+   "title": "OptiFabric",
+   "author": "Creanter",
+   "downloads": 1808560,
+   "description": "Best alternative to OptiFine | Support 26.4.1",
+   "icon": null,
+   "elsewhere": null
+  },
+  {
+   "id": "nJ2Rn3SV",
+   "title": "FPS Modpack",
+   "author": "MIRRONAKE",
+   "downloads": 1793683,
+   "description": "Minimal modpack optimized for improving game performance. \n\nIncludes only essential mods to boost FPS and reduce system load while maintaining stability and smooth gameplay.",
+   "icon": null,
+   "elsewhere": null
+  },
+  {
+   "id": "ICQPO4fX",
+   "title": "Fresh & Smooth",
+   "author": "EnderPacks",
+   "downloads": 1656437,
+   "description": "Making Minecraft As Animated, and As Fresh As possible while remaining fully client-based (similar to Actions & Stuff pack)",
+   "icon": null,
+   "elsewhere": null
+  },
+  {
+   "id": "MNW3LUwK",
+   "title": "Remarkably Optimized",
+   "author": "ThatDeeJay",
+   "downloads": 1561746,
+   "description": "1.16.5-26.4.1 | A performance mod pack to save your computer from doubling as a starchy spud with a remarkably optimized collection of mods!",
+   "icon": null,
+   "elsewhere": null
+  }
+ ],
+ "versions": [
+  {
+   "id": "zjsldP46",
+   "name": "2.3.7-alpha.1",
+   "gameVersion": "26.1.2",
+   "loaders": [
+    "fabric"
+   ],
+   "stable": true
+  }
+ ]
+}

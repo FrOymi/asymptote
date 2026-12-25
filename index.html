@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asymptote — лаунчер Minecraft: Java Edition</title>
+  <meta name="robots" content="noindex"> <!-- черновик -->
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <canvas class="stars" aria-hidden="true"></canvas>
+  <svg class="lines" aria-hidden="true">
+    <path class="left glow" /><path class="right glow" />
+    <path class="left" /><path class="right" />
+  </svg>
+
+  <header class="hero">
+    <svg class="flow" aria-hidden="true"><path class="left" /><path class="right" /></svg>
+    <h1>Asymptote</h1>
+    <p class="what">Лаунчер Minecraft: Java Edition</p>
+    <p class="more">Всё под рукой и ничего лишнего</p>
+    <button class="download" type="button">Скачать</button>
+    <a class="next" href="#tour">Что внутри
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3.5 8.5L8 13l4.5-4.5" /></svg>
+    </a>
+  </header>
+
+  <main>
+    <section class="tour" id="tour">
+      <div class="view"><iframe src="launcher.html" title="Лаунчер Asymptote" tabindex="-1" aria-hidden="true"></iframe></div>
+
+      <div class="steps">
+        <article data-stop="play">
+          <div>
+            <h2>Ждать тоже красиво</h2>
+            <p>Чем ближе игра, тем ближе линии.</p>
+          </div>
+        </article>
+        <article data-stop="packs">
+          <div>
+            <h2>Готовые сборки</h2>
+            <p>Находишь сборку с Modrinth и ставишь прямо в лаунчере.</p>
+          </div>
+        </article>
+        <article data-stop="mods">
+          <div>
+            <h2>Добавь своё</h2>
+            <p>Моды, ресурспаки и шейдеры ставятся так же просто.</p>
+          </div>
+        </article>
+        <article data-stop="colors">
+          <div>
+            <h2>Твои цвета</h2>
+            <p>Попробуй прямо здесь.</p>
+            <div class="swatches" role="group" aria-label="Цвета"></div>
+            <label class="light">
+              <span>Ночь</span>
+              <input id="dawn" type="checkbox" role="switch" aria-label="Рассвет" autocomplete="off">
+              <span>Рассвет</span>
+            </label>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="finale">
+      <div class="sun" aria-hidden="true"></div>
+      <svg class="hills" aria-hidden="true"><path /><path /><path /></svg>
+      <h2>Дальше сам</h2>
+      <button class="download" type="button">Скачать</button>
+      <p class="system">Windows 10 и 11</p>
+      <p class="legal">Не является продуктом Mojang или Microsoft.</p>
+    </section>
+  </main>
+</body>
+</html>
