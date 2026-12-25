@@ -50,11 +50,26 @@ h2 { font-size: clamp(48px, 5vw, 76px); text-wrap: balance; }
 h1 { font-size: clamp(100px, 14vw, 220px); line-height: 0.8; }
 .what { margin-top: 28px; color: var(--label); font: 520 clamp(27px, 2.6vw, 38px) / 1.1 var(--font-display); letter-spacing: 0.01em; }
 .more { margin-top: 12px; text-wrap: balance; }
-.language { position: absolute; top: 20px; right: max(var(--pad), 9vw); display: flex; align-items: center; min-height: 44px; color: inherit; font-size: 16px; text-underline-offset: 6px; text-decoration-thickness: 1px; text-decoration-color: var(--muted); }
-.language:hover { text-decoration-color: currentColor; }
-.next { position: absolute; bottom: 30px; display: flex; align-items: center; gap: 10px; min-height: 44px; color: inherit; text-underline-offset: 6px; text-decoration-thickness: 1px; text-decoration-color: var(--muted); }
-.next:hover { text-decoration-color: currentColor; }
-.next svg { width: 16px; height: 16px; fill: none; stroke: var(--label); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+/* Выбор языка. На широком экране стоит внизу справа: верхние углы заняты линиями. */
+.language { position: absolute; top: 20px; right: 24px; z-index: 2; font-size: 16px; text-align: left; }
+.language summary { display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 12px; border-radius: 6px; cursor: pointer; list-style: none; user-select: none; }
+.language summary::-webkit-details-marker { display: none; }
+.language svg { width: 16px; height: 16px; fill: none; stroke: var(--label); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.language .arrow { stroke-width: 1.6; }
+.language summary:hover, .language[open] summary { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.language div { position: absolute; top: calc(100% + 6px); right: 0; min-width: 100%; padding: 5px; background: color-mix(in srgb, var(--accent) 12%, var(--bg)); border: 1px solid var(--edge); border-radius: 6px; box-shadow: 0 16px 40px rgb(0 0 0 / 0.45); }
+.language a { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 44px; padding: 0 12px; border-radius: 4px; color: inherit; text-decoration: none; }
+.language a:hover { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+.language [aria-current] { color: var(--label); }
+.language [aria-current]::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+@media (min-width: 640px) {
+  .language { top: auto; bottom: 30px; right: calc(var(--pad) - 12px); }
+  .language div { top: auto; bottom: calc(100% + 6px); }
+  .language .arrow { rotate: 180deg; }
+}
+.next, .back { position: absolute; bottom: 30px; display: flex; align-items: center; gap: 10px; min-height: 44px; color: inherit; text-underline-offset: 6px; text-decoration-thickness: 1px; text-decoration-color: var(--muted); }
+.next:hover, .back:hover { text-decoration-color: currentColor; }
+.next svg, .back svg { width: 16px; height: 16px; fill: none; stroke: var(--label); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
 .tour { display: grid; grid-template-columns: minmax(0, 1fr) var(--view); gap: clamp(28px, 3vw, 56px); padding: 0 var(--pad); }
 .view {
@@ -117,6 +132,7 @@ article p { margin-top: 20px; max-width: 24em; text-wrap: pretty; }
 .download:active { translate: 0 1px; }
 
 .system { margin-top: 14px; font-size: 16px; }
+.finale .back { position: absolute; bottom: 56px; }
 .finale .legal { position: absolute; bottom: 22px; color: var(--muted); font-size: 14px; }
 
 /* Телефон: окно лаунчера сверху показывает главное, подписи проходят под ним */
@@ -127,5 +143,9 @@ article p { margin-top: 20px; max-width: 24em; text-wrap: pretty; }
   article { min-height: 100svh; padding: 0 46px; align-items: end; }
   article > div { min-height: 40svh; }
 }
+
+/* Возврат наверх: всё, кроме звёзд, гаснет и проступает уже на первом экране */
+.hero, .tour, .finale, .lines { transition: opacity 0.8s ease-out; }
+.away :is(.hero, .tour, .finale, .lines) { opacity: 0; transition: opacity 0.45s ease-in; }
 
 :root.still :is(*, *::before, *::after) { transition: none !important; }

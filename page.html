@@ -20,7 +20,14 @@
 
   <header class="hero">
     <svg class="flow" aria-hidden="true"><path class="left" /><path class="right" /></svg>
-    <a class="language" href="{{otherHref}}" lang="{{other}}" hreflang="{{other}}">{{otherName}}</a>
+    <details class="language">
+      <summary aria-label="{{language}}: {{name}}">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" /><ellipse cx="8" cy="8" rx="2.7" ry="6.2" /><path d="M1.8 8h12.4" /></svg>
+        {{name}}
+        <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+      </summary>
+      <div>{{languages}}</div>
+    </details>
     <h1>Asymptote</h1>
     <p class="what">{{what}}</p>
     <p class="more">{{more}}</p>
@@ -74,6 +81,9 @@
       <h2>{{finale}}</h2>
       <button class="download" type="button">{{download}}</button>
       <p class="system">{{system}}</p>
+      <a class="back" href="#">{{back}}
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V3M3.5 7.5L8 3l4.5 4.5" /></svg>
+      </a>
       <p class="legal">{{legal}}</p>
     </section>
   </main>

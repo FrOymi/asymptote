@@ -103,7 +103,7 @@ export function glide(places: () => number[]) {
   }, { passive: false });
 
   addEventListener("keydown", (e) => {
-    if (e.ctrlKey || e.altKey || e.metaKey || isStill() || (e.target as Element).closest?.("button, a, input")) return;
+    if (e.ctrlKey || e.altKey || e.metaKey || isStill() || (e.target as Element).closest?.("button, a, input, summary")) return;
     const way = { PageDown: 1, ArrowDown: 1, " ": e.shiftKey ? -1 : 1, PageUp: -1, ArrowUp: -1 }[e.key];
     if (!way) return;
     e.preventDefault();

@@ -5,6 +5,7 @@ export default {
     what: "Лаунчер Minecraft: Java Edition",
     more: "Всё под рукой и ничего лишнего",
     inside: "Что внутри",
+    language: "Язык",
     frame: "Лаунчер Asymptote",
     play: "Ждать тоже красиво",
     playText: "Чем ближе игра, тем ближе линии.",
@@ -21,6 +22,7 @@ export default {
     finale: "Дальше сам",
     download: "Скачать",
     system: "Windows 10 и 11",
+    back: "Наверх",
     legal: "Не является продуктом Mojang или Microsoft.",
   },
   en: {
@@ -28,6 +30,7 @@ export default {
     what: "Launcher for Minecraft: Java Edition",
     more: "Everything you need, nothing you don’t",
     inside: "What’s inside",
+    language: "Language",
     frame: "Asymptote launcher",
     play: "Even waiting looks good",
     playText: "The closer the game, the closer the lines.",
@@ -44,6 +47,7 @@ export default {
     finale: "Over to you",
     download: "Download",
     system: "Windows 10 and 11",
+    back: "Back to top",
     legal: "Not a Mojang or Microsoft product.",
   },
 };

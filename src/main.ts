@@ -2,6 +2,7 @@
 
 import { glide } from "./glide";
 import { setLight, setTheme } from "./light";
+import { isStill } from "./motion";
 import { DEFAULT_THEME, PRESETS } from "./themes";
 
 const find = <T extends Element>(selector: string) => document.querySelector<T>(selector)!;
@@ -49,7 +50,11 @@ choose(chosen);
 
 // Свет меняет переключатель у цветов, а в конце пути рассвет наступает сам.
 let arrived = false;
-const shine = () => setLight(dawn.checked || arrived ? 1 : 0);
+let light = 0;
+function shine() {
+  const next = dawn.checked || arrived ? 1 : 0;
+  if (next !== light) setLight((light = next));
+}
 dawn.addEventListener("change", () => {
   shine();
   say({ dawn: dawn.checked });
@@ -72,12 +77,16 @@ function aim() {
 
 // ---- остановки ----
 
+function show(next: string) {
+  if (next === stop) return;
+  stop = next;
+  aim();
+  if (ready) say({ stop });
+}
+
 const watch = new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries) {
-    if (!isIntersecting) continue;
-    stop = (target as HTMLElement).dataset.stop!;
-    aim();
-    if (ready) say({ stop });
+    if (isIntersecting) show((target as HTMLElement).dataset.stop!);
   }
 }, { rootMargin: "-55% 0px -45%" });
 steps.forEach((step) => watch.observe(step));
@@ -184,4 +193,37 @@ const go = glide(() => [0, ...steps.map(top), document.documentElement.scrollHei
 find("a.next").addEventListener("click", (e) => {
   e.preventDefault();
   go(top(steps[0]));
+});
+/** Наверх без дороги через всю страницу: последний экран гаснет вместе с рассветом, и из ночи проступает первый. */
+const FADE = 500;
+find("a.back").addEventListener("click", async (e) => {
+  e.preventDefault();
+  const { classList } = document.documentElement;
+  if (classList.contains("away")) return;
+  if (!isStill()) {
+    classList.add("away");
+    arrived = false;
+    shine();
+    await new Promise((r) => setTimeout(r, FADE));
+  }
+  scrollTo(0, 0);
+  show("play");
+  find<HTMLElement>("a.next").focus({ preventScroll: true });
+  classList.remove("away");
+});
+
+// ---- выбор языка ----
+
+const language = find<HTMLDetailsElement>(".language");
+addEventListener("pointerdown", (e) => {
+  if (!language.contains(e.target as Node)) language.open = false;
+});
+language.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || !language.open) return;
+  language.open = false;
+  language.querySelector("summary")!.focus();
+});
+language.querySelector("[aria-current]")!.addEventListener("click", (e) => {
+  e.preventDefault();
+  language.open = false;
 });

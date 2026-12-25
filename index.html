@@ -20,7 +20,14 @@
 
   <header class="hero">
     <svg class="flow" aria-hidden="true"><path class="left" /><path class="right" /></svg>
-    <a class="language" href="en/index.html" lang="en" hreflang="en">English</a>
+    <details class="language">
+      <summary aria-label="Язык: Русский">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" /><ellipse cx="8" cy="8" rx="2.7" ry="6.2" /><path d="M1.8 8h12.4" /></svg>
+        Русский
+        <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+      </summary>
+      <div><a href="index.html?ru" lang="ru" hreflang="ru" aria-current="true">Русский</a><a href="en/index.html" lang="en" hreflang="en">English</a></div>
+    </details>
     <h1>Asymptote</h1>
     <p class="what">Лаунчер Minecraft: Java Edition</p>
     <p class="more">Всё под рукой и ничего лишнего</p>
@@ -74,6 +81,9 @@
       <h2>Дальше сам</h2>
       <button class="download" type="button">Скачать</button>
       <p class="system">Windows 10 и 11</p>
+      <a class="back" href="#">Наверх
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V3M3.5 7.5L8 3l4.5 4.5" /></svg>
+      </a>
       <p class="legal">Не является продуктом Mojang или Microsoft.</p>
     </section>
   </main>
