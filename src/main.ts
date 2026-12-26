@@ -118,6 +118,10 @@ function drawLines() {
     for (let y = 0; y <= h; y += y < innerHeight * 2 ? 8 : 80) d += `${d ? "L" : "M"}${(w / 2 + side * spread(y)).toFixed(1)} ${y}`;
     for (const path of document.querySelectorAll(side < 0 ? ".left" : ".right")) path.setAttribute("d", d);
   }
+  const hero = find<HTMLElement>(".hero");
+  const y = hero.offsetHeight * 0.5;
+  hero.style.setProperty("--ask-x", `${w / 2 - spread(y)}px`);
+  hero.style.setProperty("--ask-y", `${y}px`);
   find<SVGElement>(".lines").style.height = `${h}px`;
 }
 
@@ -229,6 +233,9 @@ find("a.back").addEventListener("click", async (e) => {
   await ride(spread);
   buttons[0].focus({ preventScroll: true });
 });
+
+const ask = find<HTMLElement>(".ask");
+ask.addEventListener("click", () => ask.setAttribute("aria-expanded", String(ask.ariaExpanded !== "true")));
 
 // ---- выбор языка ----
 
