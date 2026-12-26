@@ -27,8 +27,8 @@ h1, h2 { font-family: var(--font-display); font-weight: 520; line-height: 0.9; }
 h2 { font-size: clamp(48px, 5vw, 76px); text-wrap: balance; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
-/* Небо стоит на месте, линии тянутся через всю страницу */
-.stars { position: fixed; inset: 0; z-index: -2; width: 100%; height: 100%; opacity: 0.75; }
+/* Небо плывёт медленнее страницы (src/sky.ts), линии тянутся через неё всю */
+.stars { position: fixed; inset: 0 0 auto; z-index: -2; width: 100%; height: 200lvh; will-change: transform; pointer-events: none; opacity: 0.75; }
 .lines { position: absolute; inset: 0 0 auto; z-index: -1; width: 100%; fill: none; stroke-width: 2.5; pointer-events: none; }
 .lines .left { stroke: var(--accent); }
 .lines .right { stroke: var(--ink); }
@@ -175,10 +175,8 @@ article p { margin-top: 20px; max-width: 21em; text-wrap: pretty; }
 .ride { position: fixed; height: 100%; }
 .ride .light { stroke-width: 5; }
 .ride .halo { stroke-width: 16; opacity: 0.2; }
-.ride .left.light { stroke: url(#ride-left); }
-.ride .right.light { stroke: url(#ride-right); }
-#ride-left { stop-color: var(--accent); }
-#ride-right { stop-color: var(--ink); }
+.ride linearGradient.left { stop-color: var(--accent); }
+.ride linearGradient.right { stop-color: var(--ink); }
 .ride stop { stop-color: inherit; }
 .riding :is(.tour, .lines:not(.ride)) { visibility: hidden; }
 .riding :is(.hero, .finale) { pointer-events: none; will-change: transform; }

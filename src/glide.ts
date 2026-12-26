@@ -5,8 +5,8 @@
 
 import { isStill } from "./motion";
 
-/** Быстрота пружины: больше — резче. */
-const STIFFNESS = 8;
+/** Дорога на один экран, мс: плавный разгон и плавное торможение, как на подъёме наверх. */
+const TIME = 1300;
 /** Ближе этого (точек) считаем, что приехали. */
 const NEAR = 4;
 /** Перерыв в прокрутке, после которого начинается новый жест, и отдых на остановке, мс. */
@@ -16,11 +16,14 @@ const [HOLD, FIRM] = [900, 60];
 /** Случайное касание тачпада меньше этого страницу не сдвигает. */
 const START = 24;
 
-export function glide(places: () => number[]) {
+/** `onMove(t, way)` — доля пройденной дороги и её направление; 1 — приехали или остановились. */
+export function glide(places: () => number[], onMove: (t: number, way: number) => void) {
   let target: number | null = null;
   let at = 0;
   let velocity = 0;
   let last = 0;
+  /** Нынешняя дорога: откуда, с какой скоростью (точек за дорогу), когда началась и сколько длится. */
+  let road = { from: 0, speed: 0, start: 0, time: TIME };
   let frame = 0;
   let arrived = -Infinity;
   let wheelAt = -Infinity;
@@ -33,25 +36,28 @@ export function glide(places: () => number[]) {
     target = null;
     velocity = 0;
     arrived = Math.min(arrived, performance.now()); // остановили на полпути
+    onMove(1, 1);
   }
 
   function tick(now: number) {
     if (target === null) return;
     if (Math.abs(scrollY - at) > 3) return stop(); // страницу двинули иначе, например полосой прокрутки
-    const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
     last = now;
-    const rest = at - target;
-    const pull = (velocity + STIFFNESS * rest) * dt;
-    const decay = Math.exp(-STIFFNESS * dt);
-    at = target + (rest + pull) * decay;
-    velocity = (velocity - STIFFNESS * pull) * decay;
-    if (Math.abs(rest) > NEAR && Math.abs(at - target) <= NEAR) arrived = now;
-    if (Math.abs(at - target) < 1 && Math.abs(velocity) < 8) {
+    const { from, speed, start, time } = road;
+    const t = Math.min(1, Math.max(0, (now - start) / time));
+    const way = target - from;
+    const [c3, c4, c5] = [10 * way - 6 * speed, -15 * way + 8 * speed, 6 * way - 3 * speed];
+    const before = Math.abs(at - target);
+    const place = from + t * (speed + t * t * (c3 + t * (c4 + t * c5)));
+    velocity = (speed + t * t * (3 * c3 + t * (4 * c4 + t * 5 * c5))) / time;
+    if (before > NEAR && Math.abs(place - target) <= NEAR) arrived = now;
+    if (t === 1) {
       scrollTo(0, target);
       return stop();
     }
-    scrollTo(0, at);
-    at = Math.abs(scrollY - at) < 2 ? at : scrollY; // у края страницы
+    scrollTo(0, place);
+    at = Math.abs(scrollY - place) < 2 ? place : scrollY; // у края страницы
+    onMove(t, Math.sign(way));
     frame = requestAnimationFrame(tick);
   }
 
@@ -63,6 +69,9 @@ export function glide(places: () => number[]) {
       last = performance.now();
       frame = requestAnimationFrame(tick);
     }
+    // Свернули на ходу — новая дорога начинается с нынешней скорости, без рывка.
+    const time = TIME * Math.min(1.15, Math.max(0.6, Math.sqrt(Math.abs(place - at) / innerHeight)));
+    road = { from: at, speed: velocity * time, start: last, time };
     target = place;
     arrived = Infinity;
   }

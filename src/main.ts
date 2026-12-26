@@ -1,8 +1,10 @@
 // Прогулка по лаунчеру: прокрутка водит по его экранам, а в конце пути светает.
 
+import { beam } from "./beam";
 import { glide } from "./glide";
 import { setLight, setTheme } from "./light";
 import { ride } from "./ride";
+import { follow } from "./sky";
 import { DEFAULT_THEME, PRESETS } from "./themes";
 
 const find = <T extends Element>(selector: string) => document.querySelector<T>(selector)!;
@@ -116,7 +118,7 @@ function drawLines() {
   for (const side of [-1, 1]) {
     let d = "";
     for (let y = 0; y <= h; y += y < innerHeight * 2 ? 8 : 80) d += `${d ? "L" : "M"}${(w / 2 + side * spread(y)).toFixed(1)} ${y}`;
-    for (const path of document.querySelectorAll(side < 0 ? ".left" : ".right")) path.setAttribute("d", d);
+    for (const path of document.querySelectorAll(`:is(.lines:not(.ride), .flow) .${side < 0 ? "left" : "right"}`)) path.setAttribute("d", d);
   }
   const hero = find<HTMLElement>(".hero");
   const y = hero.offsetHeight * 0.5;
@@ -128,17 +130,20 @@ function drawLines() {
 function drawStars() {
   const canvas = find<HTMLCanvasElement>(".stars");
   const ratio = Math.min(2, devicePixelRatio);
-  const [w, h] = [canvas.clientWidth, canvas.clientHeight];
-  [canvas.width, canvas.height] = [w * ratio, h * ratio];
+  const [w, h] = [canvas.clientWidth, canvas.clientHeight / 2];
+  [canvas.width, canvas.height] = [w * ratio, h * 2 * ratio];
   const ctx = canvas.getContext("2d")!;
   ctx.scale(ratio, ratio);
   ctx.fillStyle = "#fff";
   const next = random(26);
+  // Небо нарисовано дважды, одно под другим: так его можно двигать без конца, см. sky.ts.
   const dot = (x: number, y: number, r: number, alpha: number) => {
     ctx.globalAlpha = alpha;
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, 7);
-    ctx.fill();
+    for (const top of [y - h, y, y + h, y + 2 * h]) {
+      ctx.beginPath();
+      ctx.arc(x, top, r, 0, 7);
+      ctx.fill();
+    }
   };
   for (let i = 0; i < (w * h) / 7000; i++) {
     const near = next() ** 3;
@@ -203,7 +208,12 @@ draw();
 const top = (element: Element) => Math.round(element.getBoundingClientRect().top + scrollY);
 /** Начало, каждая остановка и самый низ. */
 const places = () => [0, ...steps.map(top), document.documentElement.scrollHeight - innerHeight];
-const go = glide(places);
+const lights = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+lights.setAttribute("class", "lines ride");
+lights.setAttribute("aria-hidden", "true");
+document.body.append(lights);
+const shineAlong = beam(lights, "glide");
+const go = glide(places, (t, way) => shineAlong(t, way, (side, y) => lights.clientWidth / 2 + side * spread(scrollY + y)));
 /** «Что внутри», по «Дальше» на каждом слайде и «Наверх»: все в одной точке экрана, у каждого слайда своя. */
 const buttons = [...document.querySelectorAll<HTMLElement>("a.next, a.back")];
 buttons.slice(0, -1).forEach((button, i) => button.addEventListener("click", (e) => {
@@ -226,6 +236,9 @@ function settle() {
 }
 addEventListener("scroll", settle, { passive: true });
 addEventListener("resize", settle);
+addEventListener("scroll", follow, { passive: true });
+addEventListener("resize", follow);
+follow();
 addEventListener("touchstart", () => (pressed = false), { passive: true });
 settle();
 
