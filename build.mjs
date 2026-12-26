@@ -40,7 +40,7 @@ const languages = (here) => Object.values(places).map(({ lang, name, file }) =>
   `<a href="${here.root}${file}" lang="${lang}" hreflang="${lang}"${lang === here.lang ? ' aria-current="true"' : ""}>${name}</a>`).join("");
 for (const [lang, place] of Object.entries(places)) {
   const values = { ...place, ...texts[lang], languages: languages(place) };
-  const page = template.replace(/ *\{\{redirect\}\}\n/, place.redirect && `  ${place.redirect}\n`).replace(/\{\{(\w+)\}\}/g, (_, key) => {
+  const page = template.replace(/ *\{\{redirect\}\}\r?\n/, place.redirect && `  ${place.redirect}\n`).replace(/\{\{(\w+)\}\}/g, (_, key) => {
     if (!values[key] && key !== "root") throw new Error(`Нет текста «${key}» (${lang})`);
     return values[key];
   });

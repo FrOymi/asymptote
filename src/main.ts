@@ -134,12 +134,19 @@ function drawStars() {
   ctx.scale(ratio, ratio);
   ctx.fillStyle = "#fff";
   const next = random(26);
-  for (let i = 0; i < (w * h) / 9000; i++) {
-    const near = next() ** 3;
-    ctx.globalAlpha = 0.2 + 0.6 * near;
+  const dot = (x: number, y: number, r: number, alpha: number) => {
+    ctx.globalAlpha = alpha;
     ctx.beginPath();
-    ctx.arc(next() * w, next() * h, 0.5 + 0.9 * near, 0, 7);
+    ctx.arc(x, y, r, 0, 7);
     ctx.fill();
+  };
+  for (let i = 0; i < (w * h) / 7000; i++) {
+    const near = next() ** 3;
+    const [x, y] = [next() * w, next() * h];
+    const size = 0.7 + 1.3 * near;
+    // Ближние светятся: несколько бледных кругов вместо размытия.
+    if (near > 0.45) for (const [wide, alpha] of [[5, 0.03], [3.4, 0.05], [2.1, 0.1]]) dot(x, y, size * wide, alpha * near);
+    dot(x, y, size, 0.28 + 0.72 * near);
   }
 }
 
