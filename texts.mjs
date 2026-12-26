@@ -2,6 +2,7 @@
 export default {
   ru: {
     title: "Asymptote — лаунчер Minecraft: Java Edition",
+    description: "Лаунчер Minecraft: Java Edition для Windows. Сборки, моды, ресурспаки и шейдеры с Modrinth ставятся прямо в нём.", // для поисковиков
     what: "Лаунчер Minecraft: Java Edition",
     more: "Всё под рукой и ничего лишнего",
     why: "Почему Asymptote?",
@@ -28,10 +29,12 @@ export default {
     system: "Windows 10 и 11",
     back: "Наверх",
     legal: "Не является продуктом Mojang или Microsoft.",
+    report: "Сообщить об ошибке",
     dataLink: "Твои данные",
 
     // Страница о данных. Всё проверено по коду лаунчера; изменится он — проверить заново.
     dataTitle: "Твои данные — Asymptote",
+    dataDescription: "Что лаунчер Asymptote хранит на компьютере и к каким сайтам обращается.",
     dataHead: "Твои данные остаются у тебя",
     dataLead: "У Asymptote нет своего сервера. Статистику он не собирает.",
     dataHere: "На компьютере",
@@ -54,6 +57,7 @@ export default {
   },
   en: {
     title: "Asymptote — a launcher for Minecraft: Java Edition",
+    description: "A Minecraft: Java Edition launcher for Windows. Install modpacks, mods, resource packs and shaders from Modrinth right inside it.",
     what: "Launcher for Minecraft: Java Edition",
     more: "Everything you need, nothing you don’t",
     why: "Why Asymptote?",
@@ -80,9 +84,11 @@ export default {
     system: "Windows 10 and 11",
     back: "Back to top",
     legal: "Not a Mojang or Microsoft product.",
+    report: "Report a problem",
     dataLink: "Your data",
 
     dataTitle: "Your data — Asymptote",
+    dataDescription: "What the Asymptote launcher keeps on your computer and which sites it connects to.",
     dataHead: "Your data stays with you",
     dataLead: "Asymptote has no server of its own and collects no statistics.",
     dataHere: "On your computer",

@@ -5,7 +5,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{title}}</title>
-  <meta name="robots" content="noindex"> <!-- черновик -->
+  <meta name="description" content="{{description}}">
+  {{addresses}}
   <link rel="icon" href="{{root}}icon.svg">
   {{redirect}}
   <link rel="stylesheet" href="{{root}}style.css">
@@ -102,7 +103,7 @@
       <a class="back" href="#">{{back}}
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V3M3.5 7.5L8 3l4.5 4.5" /></svg>
       </a>
-      <p class="legal">{{legal}}</p>
+      <p class="legal">{{legal}} <a href="{{issues}}">{{report}}</a></p>
     </section>
   </main>
 </body>

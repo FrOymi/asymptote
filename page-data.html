@@ -5,7 +5,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{dataTitle}}</title>
-  <meta name="robots" content="noindex"> <!-- черновик -->
+  <meta name="description" content="{{dataDescription}}">
+  {{addresses}}
   <link rel="icon" href="{{root}}icon.svg">
   {{redirect}}
   <link rel="stylesheet" href="{{root}}style.css">
@@ -50,7 +51,7 @@
     <h2>{{dataRemove}}</h2>
     <p>{{dataRemoveText}}</p>
 
-    <p class="legal">{{legal}}</p>
+    <p class="legal">{{legal}} <a href="{{issues}}">{{report}}</a></p>
   </main>
 </body>
 </html>

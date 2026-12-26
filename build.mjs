@@ -31,6 +31,9 @@ fs.rmSync(out, { recursive: true });
 
 // Всегда последний релиз лаунчера. Чтобы ссылка не менялась, файл в каждом релизе называется одинаково, без номера версии.
 const installer = "https://github.com/FrOymi/asymptote-launcher/releases/latest/download/Asymptote-setup.exe";
+const issues = "https://github.com/FrOymi/asymptote-launcher/issues";
+// Адрес самого сайта: нужен поисковикам, чтобы связать страницы на двух языках. Переедет сайт — поменять здесь.
+const site = "https://froymi.github.io/asymptote/";
 
 // Русская страница лежит в корне, английская в en/. Как и в лаунчере, решает язык системы: если он не русский, человек сразу попадает на английскую;
 // выбор ссылкой важнее (?ru), и запоминать его в браузере не нужно.
@@ -43,6 +46,11 @@ const pages = { "page.html": "index.html", "page-data.html": "data.html" };
 /** Список языков: названия на них самих, нынешний отмечен. */
 const languages = (here, file) => Object.values(places).map(({ lang, name, folder, query }) =>
   `<a href="${here.root}${folder}${file}${query}" lang="${lang}" hreflang="${lang}"${lang === here.lang ? ' aria-current="true"' : ""}>${name}</a>`).join("");
+/** Адреса страницы для поисковиков. У русской с ?ru: без него человека с другим языком системы (и робота Google) переносит на английскую. */
+const addresses = (here, file) => [
+  `<link rel="canonical" href="${site}${here.folder}${file}${here.query}">`,
+  ...Object.values(places).map(({ lang, folder, query }) => `<link rel="alternate" hreflang="${lang}" href="${site}${folder}${file}${query}">`),
+].join("\n  ");
 const rows = (list) => list.map(([name, text]) => `<div><dt>${name}</dt><dd>${text}</dd></div>`).join("");
 
 for (const [source, file] of Object.entries(pages)) {
@@ -50,7 +58,7 @@ for (const [source, file] of Object.entries(pages)) {
   for (const [lang, place] of Object.entries(places)) {
     const text = texts[lang];
     const redirect = lang === "ru" ? `  <script>if (!/^ru/.test(navigator.language) && location.search !== "?ru") location.replace("en/${file}" + location.hash);</script>\n` : "";
-    const values = { ...place, ...text, installer, languages: languages(place, file), home: `index.html${place.query}`, data: `data.html${place.query}`, dataNetList: rows(text.dataNetList) };
+    const values = { ...place, ...text, installer, issues, addresses: addresses(place, file), languages: languages(place, file), home: `index.html${place.query}`, data: `data.html${place.query}`, dataNetList: rows(text.dataNetList) };
     const page = template.replace(/ *\{\{redirect\}\}\r?\n/, redirect).replace(/\{\{(\w+)\}\}/g, (_, key) => {
       if (!values[key] && key !== "root") throw new Error(`Нет текста «${key}» (${lang})`);
       return values[key];
