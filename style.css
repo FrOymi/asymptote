@@ -167,19 +167,28 @@ article p { margin-top: 20px; max-width: 21em; text-wrap: pretty; }
 .finale .legal { position: absolute; bottom: 8px; color: var(--muted); font-size: 14px; }
 @media (max-width: 639px) { /* ссылка под строкой, «Наверх» над ними */
   .legal a { display: block; width: fit-content; margin: 0; padding: 6px 0; }
-  .finale .legal { bottom: 4px; }
   .finale .legal a { margin-inline: auto; }
-  .finale .back { bottom: 60px; }
+  .finale .legal { position: relative; bottom: auto; padding-bottom: 4px; } /* друг за другом: сколько бы строк ни вышло, не наедут */
+  .finale .back { position: relative; bottom: auto; margin-top: auto; }
 }
 
 /* Телефон: окно лаунчера сверху показывает главное, подписи проходят под ним */
 @media (max-width: 899px) {
   .tour { --tall: 52svh; display: block; padding: 0; }
-  .view { top: 0; margin: 0; width: 100%; height: var(--tall); aspect-ratio: auto; border-radius: 0; }
+  .view { top: 0; margin: 0; width: 100%; height: var(--tall); aspect-ratio: auto; border-radius: 0; box-shadow: 0 1px var(--edge); } /* тень гасила бы заголовок под окном */
+  .steps { margin-top: calc(-1 * var(--tall)); } /* первый слайд начинается вместе с окном */
   .view iframe { height: calc(var(--tall) * 1.71 + 90px); } /* по высоте окна при самом мелком масштабе, см. CLOSE */
   article { min-height: 100svh; padding: 0 46px; align-items: end; }
   article > div { width: auto; min-height: 46svh; }
+  .steps .next { bottom: 12px; } /* под переключателем света тесно */
+  /* Одно движение пальца — один слайд, как колесо на компьютере */
+  html:has(.tour):not(.gliding, .riding) { scroll-snap-type: y mandatory; }
+  .hero, article { scroll-snap-align: start; scroll-snap-stop: always; }
+  .finale { scroll-snap-align: end; scroll-snap-stop: always; }
 }
+
+/* Планшет: подписи между линиями */
+@media (min-width: 640px) and (max-width: 899px) { article { padding-inline: calc(50% - 134px); } }
 
 /* Подъём наверх вдоль линий, см. src/ride.ts */
 .ride { position: fixed; height: 100%; }

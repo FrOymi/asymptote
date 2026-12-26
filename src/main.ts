@@ -12,9 +12,13 @@ import { DEFAULT_THEME, PRESETS } from "./themes";
 const find = <T extends Element>(selector: string) => document.querySelector<T>(selector)!;
 const frame = find<HTMLIFrameElement>("iframe");
 const finale = find<HTMLElement>(".finale");
+const hero = find<HTMLElement>(".hero");
+const view = find<HTMLElement>(".view");
 const steps = [...document.querySelectorAll<HTMLElement>("[data-stop]")];
 const dawn = find<HTMLInputElement>("#dawn");
 const swatches = find<HTMLElement>(".swatches");
+/** Телефон: та же граница, что в style.css. */
+const narrow = () => innerWidth < 900;
 
 setTheme(DEFAULT_THEME);
 
@@ -57,7 +61,10 @@ let arrived = false;
 let light = 0;
 function shine() {
   const next = dawn.checked || arrived ? 1 : 0;
-  if (next !== light) setLight((light = next));
+  if (next === light) return;
+  setLight((light = next));
+  // На телефоне окно лаунчера во всю ширину: ночное посреди рассвета, оно смотрелось бы чужим.
+  if (narrow()) say({ dawn: next === 1 });
 }
 dawn.addEventListener("change", () => {
   shine();
@@ -72,10 +79,9 @@ const CLOSE: Record<string, { wide: number[]; narrow: number[] }> = {
   colors: { wide: [0, 0, 1120], narrow: [276, 90, 640] },
 };
 function aim() {
-  const view = find<HTMLElement>(".view");
   // Строки модов тянутся до края окна: на телефоне само окно уже, иначе они обрезались бы.
-  frame.style.width = stop === "mods" && innerWidth < 900 ? "890px" : "";
-  const [x, y, w] = CLOSE[stop || "play"][innerWidth < 900 ? "narrow" : "wide"];
+  frame.style.width = stop === "mods" && narrow() ? "890px" : "";
+  const [x, y, w] = CLOSE[stop || "play"][narrow() ? "narrow" : "wide"];
   frame.style.transform = `scale(${view.clientWidth / w}) translate(${-x}px, ${-y}px)`;
 }
 
@@ -112,7 +118,6 @@ function drawLines() {
   const soon = w < 900 ? 25 : 90;             // сколько остаётся через один экран
   spread = branch(last, first, soon);
   trace(":is(.lines:not(.ride), .flow)", spread, w, h);
-  const hero = find<HTMLElement>(".hero");
   const y = hero.offsetHeight * 0.5;
   hero.style.setProperty("--ask-x", `${w / 2 - spread(y)}px`);
   hero.style.setProperty("--ask-y", `${y}px`);
@@ -182,31 +187,32 @@ const go = glide(places, (t, way) => shineAlong(t, way, (side, y) => lights.clie
 const buttons = [...document.querySelectorAll<HTMLElement>("a.next, a.back")];
 buttons.slice(0, -1).forEach((button, i) => button.addEventListener("click", (e) => {
   e.preventDefault();
-  pressed = true;
   go(places()[i + 1]);
-  buttons[i + 1].focus({ preventScroll: true }); // с клавиатуры можно идти дальше тем же Enter
+  if (!e.detail) buttons[i + 1].focus({ preventScroll: true }); // с клавиатуры можно идти дальше тем же Enter
 }));
 /** «Дальше» приезжает снизу со своим слайдом, а когда слайд уходит вверх, тает на месте, не заезжая под окно лаунчера. */
-let pressed = false;
 function settle() {
-  // Пальцем листают без остановок, поэтому там кнопка держится чуть дольше.
-  const slack = innerWidth < 900 && !pressed ? innerHeight * 0.12 : 12;
+  const small = narrow();
+  const screen = hero.offsetHeight;
+  // На телефоне слайд тает целиком, пока его листают, а окно лаунчера проступает по пути с первого экрана.
+  view.style.opacity = small ? part(1.1 - view.getBoundingClientRect().top / screen / 0.8) : "";
   for (const step of steps) {
     const y = step.getBoundingClientRect().top;
     const { classList } = step.querySelector(".onward")!;
-    classList.toggle("here", y < 1);
-    classList.toggle("gone", y < -slack);
+    classList.toggle("here", !small && y < 1);
+    classList.toggle("gone", !small && y < -12);
+    step.style.opacity = small ? part(1.05 - Math.abs(y) / screen / 0.6) : "";
   }
 }
+const part = (x: number) => Math.min(1, Math.max(0, x)).toFixed(3);
 addEventListener("scroll", settle, { passive: true });
 addEventListener("resize", settle);
 addEventListener("scroll", follow, { passive: true });
 addEventListener("resize", follow);
 follow();
-addEventListener("touchstart", () => (pressed = false), { passive: true });
 settle();
 
-find("a.back").addEventListener("click", async (e) => {
+find<HTMLElement>("a.back").addEventListener("click", async (e) => {
   e.preventDefault();
   show("play");
   // Солнце уходит вниз — темнеет; первый экран должен приехать уже ночным.
@@ -215,7 +221,7 @@ find("a.back").addEventListener("click", async (e) => {
     shine();
   }, 400);
   await ride(spread);
-  buttons[0].focus({ preventScroll: true });
+  if (!e.detail) buttons[0].focus({ preventScroll: true });
 });
 
 const ask = find<HTMLElement>(".ask");

@@ -1,7 +1,8 @@
 // Доводка прокрутки: человек крутнул колесо — страница сама мягко доезжает до следующей остановки.
 //
 // Один жест — одна остановка. Пока страница едет и пока человек ещё докручивает после неё, лишние щелчки колеса
-// и инерция тачпада не считаются. Повернуть назад можно в любой момент. Полосу прокрутки и касания не трогаем.
+// и инерция тачпада не считаются. Повернуть назад можно в любой момент. Полосу прокрутки не трогаем.
+// Пальцем то же самое делает сам браузер (scroll-snap в style.css); пока едем мы, он не вмешивается.
 
 import { isStill } from "./motion";
 
@@ -31,7 +32,10 @@ export function glide(places: () => number[], onMove: (t: number, way: number) =
   let spent = false;
   let sum = 0;
 
+  const root = document.documentElement;
+
   function stop() {
+    root.classList.remove("gliding");
     cancelAnimationFrame(frame);
     target = null;
     velocity = 0;
@@ -64,6 +68,7 @@ export function glide(places: () => number[], onMove: (t: number, way: number) =
   function go(place: number) {
     if (isStill()) return scrollTo(0, place);
     if (target === null) {
+      root.classList.add("gliding");
       at = scrollY;
       velocity = 0;
       last = performance.now();
