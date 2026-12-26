@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- Собирается из page-data.html и texts.mjs: node build.mjs -->
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Твои данные — Asymptote</title>
+  <meta name="robots" content="noindex"> <!-- черновик -->
+  <link rel="icon" href="icon.svg">
+  <script>if (!/^ru/.test(navigator.language) && location.search !== "?ru") location.replace("en/data.html" + location.hash);</script>
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+</head>
+<body>
+  <canvas class="stars" aria-hidden="true"></canvas>
+  <svg class="lines" aria-hidden="true">
+    <path class="left glow" /><path class="right glow" />
+    <path class="left" /><path class="right" />
+  </svg>
+
+  <main class="data">
+    <details class="language">
+      <summary aria-label="Язык: Русский">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" /><ellipse cx="8" cy="8" rx="2.7" ry="6.2" /><path d="M1.8 8h12.4" /></svg>
+        Русский
+        <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+      </summary>
+      <div><a href="data.html?ru" lang="ru" hreflang="ru" aria-current="true">Русский</a><a href="en/data.html" lang="en" hreflang="en">English</a></div>
+    </details>
+    <a class="home" href="index.html?ru">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H3M7.5 3.5L3 8l4.5 4.5" /></svg>
+      Asymptote
+    </a>
+    <h1>Твои данные остаются у тебя</h1>
+    <p class="lead">У Asymptote нет своего сервера. Статистику он не собирает.</p>
+
+    <h2>На компьютере</h2>
+    <p>Миры, моды, ник и настройки лежат в папке лаунчера или в той, которую ты выбрал для игры.</p>
+
+    <h2>Аккаунт Microsoft</h2>
+    <p>Пароль вводится на странице Microsoft, лаунчер его не сохраняет. Ключ входа лежит в хранилище паролей Windows, имя и номер игрока — в папке лаунчера. Кнопка «Выйти» и удаление лаунчера стирают ключ.</p>
+
+    <h2>В сети</h2>
+    <dl><div><dt>Mojang</dt><dd>Игра и Java.</dd></div><div><dt>Microsoft и Xbox</dt><dd>Вход в аккаунт, если он тебе нужен.</dd></div><div><dt>Modrinth</dt><dd>Моды, ресурспаки, шейдеры и сборки. Сайт получает запрос из поиска и контрольные суммы установленных файлов: так лаунчер отмечает, что у тебя уже есть.</dd></div><div><dt>Fabric, Quilt, Forge, NeoForge</dt><dd>Загрузчики модов.</dd></div><div><dt>GitHub и GitLab</dt><dd>Некоторые файлы готовых сборок.</dd></div></dl>
+    <p>Эти сайты видят твой IP-адрес, как при обычном скачивании.</p>
+
+    <h2>По своим правилам</h2>
+    <p>Сама игра, моды и WebView2 — компонент Microsoft, который рисует окно лаунчера.</p>
+
+    <h2>Если удалить лаунчер</h2>
+    <p>Скачанные файлы игры удалятся. Миры, моды и настройки останутся, если не попросишь убрать и их: тогда миры и моды уйдут в корзину.</p>
+
+    <p class="legal">Не является продуктом Mojang или Microsoft.</p>
+  </main>
+</body>
+</html>

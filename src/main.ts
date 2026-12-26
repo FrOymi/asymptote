@@ -3,8 +3,10 @@
 import { beam } from "./beam";
 import { glide } from "./glide";
 import { setLight, setTheme } from "./light";
+import "./language";
+import { branch, trace } from "./lines";
 import { ride } from "./ride";
-import { follow } from "./sky";
+import { drawStars, follow, random } from "./sky";
 import { DEFAULT_THEME, PRESETS } from "./themes";
 
 const find = <T extends Element>(selector: string) => document.querySelector<T>(selector)!;
@@ -100,11 +102,6 @@ new IntersectionObserver(([{ isIntersecting }]) => {
 
 // ---- рисунок пути ----
 
-/** Повторяемая «случайность»: небо у всех одинаковое. */
-function random(seed: number) {
-  return () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32;
-}
-
 /** Две ветви гиперболы во всю страницу: от краёв экрана к кнопке в самом конце. */
 let spread = (_y: number) => 0;
 function drawLines() {
@@ -113,46 +110,13 @@ function drawLines() {
   const last = w < 900 ? 150 : 190;           // половина расстояния в конце: чуть шире кнопки
   const first = w / 2 + 30 - last;            // насколько шире в начале
   const soon = w < 900 ? 25 : 90;             // сколько остаётся через один экран
-  const shift = (soon * innerHeight) / (first - soon);
-  spread = (y) => last + (first * shift) / (y + shift);
-  for (const side of [-1, 1]) {
-    let d = "";
-    for (let y = 0; y <= h; y += y < innerHeight * 2 ? 8 : 80) d += `${d ? "L" : "M"}${(w / 2 + side * spread(y)).toFixed(1)} ${y}`;
-    for (const path of document.querySelectorAll(`:is(.lines:not(.ride), .flow) .${side < 0 ? "left" : "right"}`)) path.setAttribute("d", d);
-  }
+  spread = branch(last, first, soon);
+  trace(":is(.lines:not(.ride), .flow)", spread, w, h);
   const hero = find<HTMLElement>(".hero");
   const y = hero.offsetHeight * 0.5;
   hero.style.setProperty("--ask-x", `${w / 2 - spread(y)}px`);
   hero.style.setProperty("--ask-y", `${y}px`);
   find<SVGElement>(".lines").style.height = `${h}px`;
-}
-
-function drawStars() {
-  const canvas = find<HTMLCanvasElement>(".stars");
-  const ratio = Math.min(2, devicePixelRatio);
-  const [w, h] = [canvas.clientWidth, canvas.clientHeight / 2];
-  [canvas.width, canvas.height] = [w * ratio, h * 2 * ratio];
-  const ctx = canvas.getContext("2d")!;
-  ctx.scale(ratio, ratio);
-  ctx.fillStyle = "#fff";
-  const next = random(26);
-  // Небо нарисовано дважды, одно под другим: так его можно двигать без конца, см. sky.ts.
-  const dot = (x: number, y: number, r: number, alpha: number) => {
-    ctx.globalAlpha = alpha;
-    for (const top of [y - h, y, y + h, y + 2 * h]) {
-      ctx.beginPath();
-      ctx.arc(x, top, r, 0, 7);
-      ctx.fill();
-    }
-  };
-  for (let i = 0; i < (w * h) / 7000; i++) {
-    const near = next() ** 3;
-    const [x, y] = [next() * w, next() * h];
-    const size = 0.7 + 1.3 * near;
-    // Ближние светятся: несколько бледных кругов вместо размытия.
-    if (near > 0.45) for (const [wide, alpha] of [[5, 0.03], [3.4, 0.05], [2.1, 0.1]]) dot(x, y, size * wide, alpha * near);
-    dot(x, y, size, 0.28 + 0.72 * near);
-  }
 }
 
 /** Холмы и лес: те же, что в лаунчере. */
@@ -256,19 +220,3 @@ find("a.back").addEventListener("click", async (e) => {
 
 const ask = find<HTMLElement>(".ask");
 ask.addEventListener("click", () => ask.setAttribute("aria-expanded", String(ask.ariaExpanded !== "true")));
-
-// ---- выбор языка ----
-
-const language = find<HTMLDetailsElement>(".language");
-addEventListener("pointerdown", (e) => {
-  if (!language.contains(e.target as Node)) language.open = false;
-});
-language.addEventListener("keydown", (e) => {
-  if (e.key !== "Escape" || !language.open) return;
-  language.open = false;
-  language.querySelector("summary")!.focus();
-});
-language.querySelector("[aria-current]")!.addEventListener("click", (e) => {
-  e.preventDefault();
-  language.open = false;
-});

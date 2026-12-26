@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- Собирается из page-data.html и texts.mjs: node build.mjs -->
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{dataTitle}}</title>
+  <meta name="robots" content="noindex"> <!-- черновик -->
+  <link rel="icon" href="{{root}}icon.svg">
+  {{redirect}}
+  <link rel="stylesheet" href="{{root}}style.css">
+  <script src="{{root}}data.js" defer></script>
+</head>
+<body>
+  <canvas class="stars" aria-hidden="true"></canvas>
+  <svg class="lines" aria-hidden="true">
+    <path class="left glow" /><path class="right glow" />
+    <path class="left" /><path class="right" />
+  </svg>
+
+  <main class="data">
+    <details class="language">
+      <summary aria-label="{{language}}: {{name}}">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" /><ellipse cx="8" cy="8" rx="2.7" ry="6.2" /><path d="M1.8 8h12.4" /></svg>
+        {{name}}
+        <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+      </summary>
+      <div>{{languages}}</div>
+    </details>
+    <a class="home" href="{{home}}">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H3M7.5 3.5L3 8l4.5 4.5" /></svg>
+      Asymptote
+    </a>
+    <h1>{{dataHead}}</h1>
+    <p class="lead">{{dataLead}}</p>
+
+    <h2>{{dataHere}}</h2>
+    <p>{{dataHereText}}</p>
+
+    <h2>{{dataAccount}}</h2>
+    <p>{{dataAccountText}}</p>
+
+    <h2>{{dataNet}}</h2>
+    <dl>{{dataNetList}}</dl>
+    <p>{{dataNetText}}</p>
+
+    <h2>{{dataOthers}}</h2>
+    <p>{{dataOthersText}}</p>
+
+    <h2>{{dataRemove}}</h2>
+    <p>{{dataRemoveText}}</p>
+
+    <p class="legal">{{legal}}</p>
+  </main>
+</body>
+</html>

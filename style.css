@@ -159,6 +159,8 @@ article p { margin-top: 20px; max-width: 21em; text-wrap: pretty; }
 .download:active { translate: 0 1px; }
 
 .system { margin-top: 14px; font-size: 16px; }
+.system a { display: inline-block; margin: -10px 0; padding: 10px 0; color: inherit; text-underline-offset: 5px; text-decoration-thickness: 1px; text-decoration-color: var(--muted); }
+.system a:hover { text-decoration-color: currentColor; }
 .finale .back { position: absolute; }
 .finale .legal { position: absolute; bottom: 8px; color: var(--muted); font-size: 14px; }
 
@@ -197,4 +199,28 @@ article p { margin-top: 20px; max-width: 21em; text-wrap: pretty; }
   .hero .download { height: 64px; margin-top: 22px; }
   .hero .ask { margin-top: 8px; }
   .hero .why p { margin-top: 4px; }
+}
+
+/* Страница о данных: одна колонка между линиями */
+.data { position: relative; max-width: 688px; min-height: 100svh; margin: 0 auto; padding: 24px 24px 32px; }
+.data .language { top: 24px; right: 12px; bottom: auto; } /* в колонке, а не в углу: там линия */
+.data .language div { top: calc(100% + 6px); bottom: auto; }
+.data .language .arrow { rotate: none; }
+.home { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: inherit; font: 520 26px / 1 var(--font-display); letter-spacing: 0.01em; text-decoration: none; }
+.home svg { width: 16px; height: 16px; fill: none; stroke: var(--label); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: translate 0.25s; }
+.home:hover svg { translate: -4px 0; }
+.data h1 { margin-top: 72px; font-size: clamp(56px, 9vw, 96px); line-height: 0.9; text-wrap: balance; }
+.data .lead { margin-top: 24px; font-size: 21px; text-wrap: balance; }
+.data h2 { margin-top: 56px; color: var(--label); font-size: 36px; line-height: 1; }
+.data p, .data dl { margin-top: 14px; text-wrap: pretty; }
+.data dl { margin-bottom: 0; }
+.data dl div { display: grid; grid-template-columns: 200px 1fr; gap: 4px 24px; padding: 13px 0; border-top: 1px solid var(--edge); }
+.data dl div:last-child { border-bottom: 1px solid var(--edge); }
+.data dt { font-weight: 560; }
+.data dd { margin: 0; }
+.data .legal { margin-top: 72px; color: var(--muted); font-size: 14px; }
+@media (max-width: 639px) {
+  .data { padding-inline: 28px; }
+  .data h1 { margin-top: 48px; }
+  .data dl div { grid-template-columns: 1fr; }
 }

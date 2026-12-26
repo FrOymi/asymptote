@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- Собирается из page-data.html и texts.mjs: node build.mjs -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your data — Asymptote</title>
+  <meta name="robots" content="noindex"> <!-- черновик -->
+  <link rel="icon" href="../icon.svg">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../data.js" defer></script>
+</head>
+<body>
+  <canvas class="stars" aria-hidden="true"></canvas>
+  <svg class="lines" aria-hidden="true">
+    <path class="left glow" /><path class="right glow" />
+    <path class="left" /><path class="right" />
+  </svg>
+
+  <main class="data">
+    <details class="language">
+      <summary aria-label="Language: English">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" /><ellipse cx="8" cy="8" rx="2.7" ry="6.2" /><path d="M1.8 8h12.4" /></svg>
+        English
+        <svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+      </summary>
+      <div><a href="../data.html?ru" lang="ru" hreflang="ru">Русский</a><a href="../en/data.html" lang="en" hreflang="en" aria-current="true">English</a></div>
+    </details>
+    <a class="home" href="index.html">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H3M7.5 3.5L3 8l4.5 4.5" /></svg>
+      Asymptote
+    </a>
+    <h1>Your data stays with you</h1>
+    <p class="lead">Asymptote has no server of its own and collects no statistics.</p>
+
+    <h2>On your computer</h2>
+    <p>Worlds, mods, your nickname and settings live in the launcher’s folder, or in the one you chose for the game.</p>
+
+    <h2>Microsoft account</h2>
+    <p>You type your password on Microsoft’s page, and the launcher doesn’t save it. The sign-in key is kept in the Windows password store, your player name and ID in the launcher’s folder. Signing out or uninstalling the launcher erases the key.</p>
+
+    <h2>Online</h2>
+    <dl><div><dt>Mojang</dt><dd>The game and Java.</dd></div><div><dt>Microsoft and Xbox</dt><dd>Signing in, if you want to.</dd></div><div><dt>Modrinth</dt><dd>Mods, resource packs, shaders and modpacks. The site receives your search and the checksums of installed files, so the launcher can mark what you already have.</dd></div><div><dt>Fabric, Quilt, Forge, NeoForge</dt><dd>Mod loaders.</dd></div><div><dt>GitHub and GitLab</dt><dd>Some modpack files.</dd></div></dl>
+    <p>These sites see your IP address, as with any download.</p>
+
+    <h2>By their own rules</h2>
+    <p>The game itself, mods, and WebView2, the Microsoft component that draws the launcher’s window.</p>
+
+    <h2>If you uninstall</h2>
+    <p>Downloaded game files are deleted. Worlds, mods and settings stay unless you ask to remove them too: then worlds and mods go to the Recycle Bin.</p>
+
+    <p class="legal">Not a Mojang or Microsoft product.</p>
+  </main>
+</body>
+</html>
