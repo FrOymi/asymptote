@@ -47,9 +47,10 @@ const pages = { "page.html": "index.html", "page-data.html": "data.html" };
 const languages = (here, file) => Object.values(places).map(({ lang, name, folder, query }) =>
   `<a href="${here.root}${folder}${file}${query}" lang="${lang}" hreflang="${lang}"${lang === here.lang ? ' aria-current="true"' : ""}>${name}</a>`).join("");
 /** Адреса страницы для поисковиков. У русской с ?ru: без него человека с другим языком системы (и робота Google) переносит на английскую. */
+const address = ({ folder, query }, file) => `${site}${folder}${file}${query}`;
 const addresses = (here, file) => [
-  `<link rel="canonical" href="${site}${here.folder}${file}${here.query}">`,
-  ...Object.values(places).map(({ lang, folder, query }) => `<link rel="alternate" hreflang="${lang}" href="${site}${folder}${file}${query}">`),
+  `<link rel="canonical" href="${address(here, file)}">`,
+  ...Object.values(places).map((place) => `<link rel="alternate" hreflang="${place.lang}" href="${address(place, file)}">`),
 ].join("\n  ");
 const rows = (list) => list.map(([name, text]) => `<div><dt>${name}</dt><dd>${text}</dd></div>`).join("");
 
@@ -67,3 +68,7 @@ for (const [source, file] of Object.entries(pages)) {
     fs.writeFileSync(path.join(here, place.folder, file), page);
   }
 }
+
+// Карта сайта: по ней поисковики находят все страницы.
+const all = Object.values(pages).flatMap((file) => Object.values(places).map((place) => `  <url><loc>${address(place, file)}</loc></url>\n`));
+fs.writeFileSync(path.join(here, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.join("")}</urlset>\n`);

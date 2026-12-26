@@ -9,7 +9,7 @@
 ## Как изменить
 
 GitHub Pages показывает готовые файлы из ветки `main`. Тексты лежат в `texts.mjs`, разметка в `page.html` и `page-data.html`,
-оформление в `style.css`, движение и небо в `src/`. Файлы `index.html`, `data.html`, `en/`, `main.js`, `data.js` и `launcher.html`
+оформление в `style.css`, движение и небо в `src/`. Файлы `index.html`, `data.html`, `en/`, `main.js`, `data.js`, `launcher.html` и `sitemap.xml`
 создаёт сборка, вручную их не менять.
 
 Для сборки нужен Node.js 22 или новее и репозиторий лаунчера рядом, в папке `asymptote-launcher`: оттуда берутся инструменты и сам

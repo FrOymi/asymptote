@@ -1,7 +1,7 @@
 // Все тексты страницы. Новый текст нужен на обоих языках: забытый остановит сборку.
 export default {
   ru: {
-    title: "Asymptote — лаунчер Minecraft: Java Edition",
+    title: "Asymptote Launcher — лаунчер Minecraft: Java Edition",
     description: "Лаунчер Minecraft: Java Edition для Windows. Сборки, моды, ресурспаки и шейдеры с Modrinth ставятся прямо в нём.", // для поисковиков
     what: "Лаунчер Minecraft: Java Edition",
     more: "Всё под рукой и ничего лишнего",
@@ -56,7 +56,7 @@ export default {
     dataRemoveText: "Скачанные файлы игры удалятся. Миры, моды и настройки останутся, если не попросишь убрать и их: тогда миры и моды уйдут в корзину.",
   },
   en: {
-    title: "Asymptote — a launcher for Minecraft: Java Edition",
+    title: "Asymptote Launcher for Minecraft: Java Edition",
     description: "A Minecraft: Java Edition launcher for Windows. Install modpacks, mods, resource packs and shaders from Modrinth right inside it.",
     what: "Launcher for Minecraft: Java Edition",
     more: "Everything you need, nothing you don’t",
